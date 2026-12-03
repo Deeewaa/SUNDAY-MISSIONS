@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Production build output
+dist/
+dist-ssr/
+
+# Environment variables (contains EmailJS credentials)
+.env
+.env.*
+!.env.example
+
+# Vite & editor caches
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+
+# Temporary verification scripts & screenshots
+capture.cjs
+capture-all.cjs
+inspect-overflow.cjs
+shot-*.png
+myshot.png
+mobile-real-375.png
