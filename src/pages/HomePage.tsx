@@ -70,7 +70,7 @@ export const HomePage: React.FC = () => {
 
             {/* Action Buttons matching reference */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 md:gap-6 pt-2 w-full">
-              <Button to="/support" variant="primary" fullWidth className="sm:w-auto">
+              <Button to="/support" variant="primary" cosmic fullWidth className="sm:w-auto">
                 Support My Mission
               </Button>
               <Button to="/about" variant="outline" fullWidth className="sm:w-auto">

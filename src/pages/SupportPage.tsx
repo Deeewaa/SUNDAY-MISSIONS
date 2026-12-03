@@ -1,18 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Copy } from 'lucide-react';
-import { MISSIONARY, SUPPORT_OPTIONS, BANKING_DETAILS } from '../data/missionaryData';
+import { ExternalLink, Lock } from 'lucide-react';
+import { MISSIONARY, SUPPORT_OPTIONS, DONATE_URL } from '../data/missionaryData';
 import { Button } from '../components/common/Button';
 
 export const SupportPage: React.FC = () => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyAccount = () => {
-    navigator.clipboard.writeText(BANKING_DETAILS.accountNumber);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 3000);
-  };
-
   return (
     <div className="max-w-screen-xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-8 sm:py-12 md:py-24 w-full overflow-x-hidden">
       
@@ -66,63 +58,40 @@ export const SupportPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Right Column: Banking Details & Transfer Instructions */}
+        {/* Right Column: Secure Online Giving via EquipNet */}
         <div className="p-6 sm:p-10 md:p-14 lg:p-20 bg-brand-bg flex flex-col justify-between w-full min-w-0">
           <div>
             <span className="text-[9px] font-bold uppercase tracking-[0.3em] sm:tracking-[0.4em] text-brand-primary block mb-2">
               Financial Stewardship
             </span>
             <h2 className="serif text-2xl sm:text-3xl md:text-4xl text-stone-850 uppercase tracking-tight mb-3 sm:mb-4 leading-tight">
-              Direct Ministry Transfer
+              Support This Ministry
             </h2>
             <p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8">
-              Donations directly sustain youth addiction outreach, children's ministry materials, discipleship bibles, village transportation, and personal missionary living costs in Choma.
+              Donations directly sustain youth addiction outreach, children&apos;s ministry materials, discipleship bibles, village transportation, and personal missionary living costs in Choma.
             </p>
 
-            {/* Monograph Bank Account Register - Fully Responsive */}
-            <div id="banking" className="bg-white p-5 sm:p-6 md:p-8 border border-brand-primary/20 shadow-md space-y-3 sm:space-y-4 font-mono text-xs w-full min-w-0">
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-stone-100 pb-2.5 gap-1 sm:gap-2">
-                <span className="text-stone-400 uppercase text-[9.5px] sm:text-[10px] shrink-0">Account Holder:</span>
-                <span className="font-bold text-stone-850 break-words">{BANKING_DETAILS.accountHolder}</span>
+            {/* Secure Donate Card */}
+            <div id="donate" className="bg-white p-6 sm:p-8 border border-brand-primary/20 shadow-md space-y-5 w-full min-w-0">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-brand-primary">
+                <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Secure Online Giving · EquipNet</span>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-stone-100 pb-2.5 gap-1 sm:gap-2">
-                <span className="text-stone-400 uppercase text-[9.5px] sm:text-[10px] shrink-0">Bank Name:</span>
-                <span className="font-bold text-stone-850 break-words">{BANKING_DETAILS.bankName}</span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-stone-100 pb-2.5 gap-1 sm:gap-2">
-                <span className="text-stone-400 uppercase text-[9.5px] sm:text-[10px] shrink-0">Account Type:</span>
-                <span className="text-stone-700 break-words">{BANKING_DETAILS.accountType}</span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-stone-100 pb-2.5 gap-1 sm:gap-2">
-                <span className="text-stone-400 uppercase text-[9.5px] sm:text-[10px] shrink-0">Account Number:</span>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-brand-primary tracking-wider break-all">{BANKING_DETAILS.accountNumber}</span>
-                  <button
-                    onClick={handleCopyAccount}
-                    className="p-1 text-stone-400 hover:text-stone-850 transition-colors shrink-0"
-                    title="Copy Account Number"
-                    aria-label="Copy Account Number"
-                  >
-                    {copied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-stone-100 pb-2.5 gap-1 sm:gap-2">
-                <span className="text-stone-400 uppercase text-[9.5px] sm:text-[10px] shrink-0">Branch:</span>
-                <span className="text-stone-700 break-words">{BANKING_DETAILS.branchLocation} ({BANKING_DETAILS.branchCode})</span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-stone-100 pb-2.5 gap-1 sm:gap-2">
-                <span className="text-stone-400 uppercase text-[9.5px] sm:text-[10px] shrink-0">Swift Code:</span>
-                <span className="text-stone-700 break-words">{BANKING_DETAILS.swiftCode}</span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-stone-100 pb-2.5 gap-1 sm:gap-2">
-                <span className="text-stone-400 uppercase text-[9.5px] sm:text-[10px] shrink-0">Currency:</span>
-                <span className="text-stone-700 break-words">{BANKING_DETAILS.currency}</span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center pt-1 gap-1 sm:gap-2">
-                <span className="text-stone-400 uppercase text-[9.5px] sm:text-[10px] shrink-0">Reference:</span>
-                <span className="font-bold text-stone-850 uppercase break-words">{BANKING_DETAILS.reference}</span>
-              </div>
+
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Make a secure once-off or monthly gift through Sunday Munsaka&apos;s official EquipNet missionary profile.
+              </p>
+
+              <Button
+                href={DONATE_URL}
+                variant="primary"
+                cosmic
+                fullWidth
+                className="gap-2"
+              >
+                <span>Donate</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </Button>
             </div>
 
             {/* Note on Transparency */}

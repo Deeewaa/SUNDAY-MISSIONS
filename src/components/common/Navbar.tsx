@@ -78,19 +78,21 @@ export const Navbar: React.FC = () => {
             })}
 
             {/* Prominent but Tasteful "Support My Mission" CTA */}
-            <Button to="/support" variant="primary" className="ml-2">
+            <Button to="/support" variant="primary" cosmic className="ml-2">
               Support My Mission
             </Button>
           </div>
 
           {/* Mobile Right Controls (< 1024px) - Stable dimensions, 44-48px touch targets */}
           <div className="flex lg:hidden items-center gap-2 sm:gap-3 shrink-0">
-            <Link
+            <Button
               to="/support"
-              className="bg-brand-primary text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider sm:tracking-widest px-3 sm:px-4 h-11 flex items-center justify-center active:scale-95 transition-transform shrink-0 whitespace-nowrap shadow-sm"
+              variant="primary"
+              cosmic
+              className="!px-3 sm:!px-4 !py-0 h-11 min-h-[44px] text-[10px] sm:text-[11px] tracking-wider sm:tracking-widest shrink-0 whitespace-nowrap"
             >
               Support
-            </Link>
+            </Button>
 
             <button
               type="button"
@@ -141,6 +143,7 @@ export const Navbar: React.FC = () => {
             <Button
               to="/support"
               variant="primary"
+              cosmic
               fullWidth
               onClick={() => setMobileMenuOpen(false)}
             >

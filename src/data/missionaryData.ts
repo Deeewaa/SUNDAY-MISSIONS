@@ -199,14 +199,14 @@ export const SUPPORT_OPTIONS: SupportOption[] = [
     title: "Give Once-Off",
     description: "Support immediate outreach travel, bibles, children's ministry materials, and urgent assistance for youth transitioning out of street addiction.",
     actionText: "Give Direct Gift",
-    actionHref: "#banking"
+    actionHref: "#donate"
   },
   {
     id: "monthly",
     title: "Partner Monthly",
     description: "Walk alongside Sunday as a regular monthly supporter. Monthly partnership provides vital stability for living, travel, and continuous youth discipleship in Choma.",
     actionText: "Monthly Partner",
-    actionHref: "#banking"
+    actionHref: "#donate"
   },
   {
     id: "prayer",
@@ -224,14 +224,4 @@ export const SUPPORT_OPTIONS: SupportOption[] = [
   }
 ];
 
-export const BANKING_DETAILS = {
-  accountHolder: "Sunday",
-  bankName: "First National Bank (FNB) Zambia",
-  accountType: "Missionary Ministry Account",
-  branchLocation: "Choma Branch, Zambia",
-  accountNumber: "630-891-44210",
-  branchCode: "260001",
-  swiftCode: "FIRNZMLX",
-  currency: "ZMW / USD Accepted",
-  reference: "Sunday Mission Choma"
-};
+export const DONATE_URL = "https://www.equipnet.org/missionaries/smunsaka";

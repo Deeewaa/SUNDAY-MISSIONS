@@ -67,3 +67,194 @@
     box-shadow: 0 0 0 2px #f2ede9, 0 0 0 4px #ea580c;
   }
 }
+
+/* ── Cosmic 3D Galaxy Button Effect (Preserving Original #ea580c Orange) ── */
+.galaxy-btn {
+  --cut: 2.5px;
+  --active: 0;
+  --transition: 0.25s;
+  --spark: 1.8s;
+  --bg:
+    radial-gradient(
+      120% 120% at 120% 120%,
+      rgba(255, 255, 255, calc(var(--active) * 0.35)) 25%,
+      transparent 55%
+    ) calc(100px - (var(--active) * 100px)) 0 / 100% 100% no-repeat,
+    radial-gradient(
+      120% 120% at 115% 115%,
+      rgba(251, 146, 60, calc(var(--active) * 0.85)) 25%,
+      transparent 70%
+    ) calc(100px - (var(--active) * 100px)) 0 / 100% 100% no-repeat,
+    #ea580c;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  transform-style: preserve-3d;
+  perspective: 100vmin;
+  box-shadow:
+    0 0 calc(var(--active) * 28px) calc(var(--active) * 4px) rgba(234, 88, 12, 0.45),
+    0 1px 0 0 rgba(255, 255, 255, calc(var(--active) * 0.45)) inset,
+    0 -1px 0 0 rgba(124, 45, 18, calc(var(--active) * 0.6)) inset;
+  transition: box-shadow var(--transition), transform var(--transition), background var(--transition);
+}
+
+.galaxy-btn:is(:hover, :focus-visible) {
+  --active: 1;
+  transform: scale(1.03);
+}
+
+.galaxy-btn:active {
+  transform: scale(0.98);
+}
+
+.galaxy-btn__spark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  rotate: 0deg;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(white 40%, transparent 90%);
+  mask: linear-gradient(white 40%, transparent 90%);
+  animation: galaxy-flip calc(var(--spark) * 2) infinite steps(2, end);
+}
+
+.galaxy-btn__spark::before {
+  content: "";
+  position: absolute;
+  width: 220%;
+  aspect-ratio: 1;
+  top: 0%;
+  left: 50%;
+  z-index: -1;
+  translate: -50% -15%;
+  transform: rotate(-90deg);
+  opacity: calc((var(--active) * 0.35) + 0.65);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 275deg,
+    rgba(255, 247, 237, 0.75) 318deg,
+    #ffffff 360deg
+  );
+  transition: opacity var(--transition);
+  animation: galaxy-rotate var(--spark) linear infinite both;
+}
+
+.galaxy-btn__backdrop {
+  position: absolute;
+  inset: var(--cut);
+  z-index: 1;
+  background: var(--bg);
+  pointer-events: none;
+  transition: background var(--transition);
+}
+
+.galaxy-btn__container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: var(--active);
+  pointer-events: none;
+  transition: opacity var(--transition);
+  -webkit-mask: radial-gradient(white, transparent 85%);
+  mask: radial-gradient(white, transparent 85%);
+}
+
+.galaxy-btn__galaxy {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  translate: -50% -50%;
+  overflow: hidden;
+  opacity: var(--active);
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.galaxy-btn__ring {
+  height: 200%;
+  width: 200%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-28%, -40%) rotateX(-24deg) rotateY(-30deg) rotateX(90deg);
+  transform-style: preserve-3d;
+}
+
+.galaxy-btn__star {
+  height: calc(var(--size) * 1px);
+  aspect-ratio: 1;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  opacity: var(--alpha);
+  top: 50%;
+  left: 50%;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  transform: translate(-50%, -50%) rotate(10deg) rotate(0deg) translateY(calc(var(--distance) * 1px));
+  animation: galaxy-orbit calc(var(--duration) * 1s) calc(var(--delay) * -1s) infinite linear;
+}
+
+.galaxy-btn__star--static {
+  top: 50%;
+  left: 50%;
+  transform: translate(0, 0);
+  max-height: 4px;
+  filter: brightness(2);
+  opacity: 0.9;
+  animation:
+    galaxy-move-x calc(var(--duration) * 0.14s) calc(var(--delay) * -0.14s) infinite linear,
+    galaxy-move-y calc(var(--duration) * 0.24s) calc(var(--delay) * -0.24s) infinite linear;
+}
+
+.galaxy-btn:hover .galaxy-btn__star--static {
+  animation-play-state: paused;
+}
+
+@keyframes galaxy-orbit {
+  to {
+    transform: translate(-50%, -50%) rotate(10deg) rotate(360deg) translateY(calc(var(--distance) * 1px));
+  }
+}
+
+@keyframes galaxy-move-x {
+  0% {
+    translate: -70px 0;
+  }
+  100% {
+    translate: 70px 0;
+  }
+}
+
+@keyframes galaxy-move-y {
+  0% {
+    transform: translate(0, -24px);
+  }
+  100% {
+    transform: translate(0, 24px);
+  }
+}
+
+@keyframes galaxy-flip {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes galaxy-rotate {
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-btn__spark,
+  .galaxy-btn__spark::before,
+  .galaxy-btn__star {
+    animation: none;
+  }
+}
